@@ -1,4 +1,5 @@
 import { ProjectCard } from "@/components/ProjectCard";
+import { ProjectLinks } from "@/components/ProjectLinks";
 import { CtaLink, Heading, Section } from "@/components/Section";
 import { featured, projects } from "@/content/projects";
 
@@ -16,7 +17,13 @@ export function Projects() {
       />
       <div className="space-y-5 lg:w-[62%]">
         {featured.map((p) => (
-          <ProjectCard key={p.slug} project={p} />
+          <ProjectCard key={p.slug} project={p}>
+            {!p.highlights && (
+              <div className="border-t-2 border-line px-4 py-4 sm:col-span-2 sm:px-5">
+                <ProjectLinks links={p.links.slice(0, 2)} />
+              </div>
+            )}
+          </ProjectCard>
         ))}
       </div>
       <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-4">

@@ -11,16 +11,15 @@ import { StatusTag } from "./StatusTag";
  * A featured project: its demo beside the pitch, with the highlights on a strip underneath so
  * their length never changes the demo's shape. Hovering swings its cartridge forward.
  */
-export function ProjectCard({ project: p }: { project: Project }) {
+export function ProjectCard({ project: p, children }: { project: Project; children?: React.ReactNode }) {
   const hover = (on: boolean) => () => (stage.hoveredProject = on ? projects.indexOf(p) : -1);
   return (
-    <Link
-      href={`/projects/${p.slug}`}
+    <div
       onPointerEnter={hover(true)}
       onPointerLeave={hover(false)}
       onFocus={hover(true)}
       onBlur={hover(false)}
-      className="group grid border-2 border-line bg-ink transition-[border-color,box-shadow] hover:border-bone hover:shadow-[6px_6px_0_0_var(--card-color)] sm:grid-cols-2"
+      className="group relative grid border-2 border-line bg-ink transition-[border-color,box-shadow] hover:border-bone hover:shadow-[6px_6px_0_0_var(--card-color)] sm:grid-cols-2"
       style={{ "--card-color": p.color } as React.CSSProperties}
     >
       <div className="relative flex aspect-video items-center overflow-hidden border-line bg-coal max-sm:border-b-2">
@@ -37,16 +36,20 @@ export function ProjectCard({ project: p }: { project: Project }) {
           <StatusTag status={p.status} />
           {p.period}
         </p>
-        <h3 className="font-display mt-3 text-2xl text-bone md:text-3xl">{p.title}</h3>
+        <h3 className="font-display mt-3 text-2xl text-bone md:text-3xl">
+          <Link href={`/projects/${p.slug}`} className="after:absolute after:inset-0">
+            {p.title}
+          </Link>
+        </h3>
         <p className="mt-2 text-bone/85">{p.tagline}</p>
         <p className="label mt-auto flex items-center justify-between gap-4 pt-4 text-[10px] normal-case tracking-normal text-dust">
           <span className="truncate">{p.stack.slice(0, 4).join(" / ")}</span>
-          <span aria-hidden className="text-sm text-bone transition-transform duration-150 ease-(--ease-step) group-hover:translate-x-1">
+          <span aria-hidden className="pointer-events-none text-sm text-bone transition-transform duration-150 ease-(--ease-step) group-hover:translate-x-1">
             →
           </span>
         </p>
       </div>
-      {p.highlights && (
+      {p.highlights ? (
         <ul className="space-y-1.5 border-t-2 border-line px-5 py-4 text-sm leading-snug text-dust sm:col-span-2">
           {p.highlights.map((h) => (
             <li key={h} className="flex gap-2.5">
@@ -55,7 +58,7 @@ export function ProjectCard({ project: p }: { project: Project }) {
             </li>
           ))}
         </ul>
-      )}
-    </Link>
+      ) : children}
+    </div>
   );
 }

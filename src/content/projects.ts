@@ -24,7 +24,7 @@ export type Project = {
   role?: string;
   team?: string;
   stack: string[];
-  links: { label: string; href: string }[];
+  links: { label: string; href: string; showStars?: boolean }[];
   image?: string;
   video?: string;
   /** Shows the hero video or image at four-fifths width, for media that reads fine smaller. */
@@ -41,6 +41,62 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "clawtrate",
+    title: "Clawtrate",
+    tagline: "A new way to manage proactive bots.",
+    summary:
+      "Give a bot a recurring job, like checking for failed builds every morning. It runs on your machine and reports back to you on desktop or iPhone.",
+    status: "Released",
+    period: "Nov 2026 — present",
+    when: 2026.94,
+    featured: true,
+    kind: "Open-source agent tools for desktop and iPhone",
+    role: "Contributor",
+    team: "Sideband",
+    stack: ["TypeScript", "React Native", "Electron", "SQLite", "WebSockets", "APNs"],
+    links: [
+      { label: "Try it out", href: "https://clawtrate.dev/" },
+      {
+        label: "Star on GitHub",
+        href: "https://github.com/sidebandstudio/clawtrate",
+        showStars: true,
+      },
+      {
+        label: "Join TestFlight",
+        href: "https://testflight.apple.com/v1/app/6838435924",
+      },
+    ],
+    image: "/projects/clawtrate-routines.webp",
+    color: "#ec725c",
+    problem: [
+      "You leave your desk while an agent is working. A minute later it needs permission to run a command, and the whole task stalls. With Clawtrate, you can review the command on your phone and decide whether to let it run.",
+    ],
+    built: {
+      features: [
+        {
+          title: "iPhone notifications",
+          body: "I built the service that sends alerts through APNs. A bot can tell you it has a question without sending the question itself. The alert carries the IDs the app needs to open the right task.",
+        },
+        {
+          title: "Routines",
+          body: "I built the calendar and run history. You can see what ran this morning, read the result and change when the bot runs next.",
+        },
+        {
+          title: "Search",
+          body: "If you remember a phrase but forget which bot said it, Cmd+K searches across conversations. I also wired in tasks, files and settings.",
+        },
+        {
+          title: "Bot memory",
+          body: "I added a settings view where you can read and edit the notes a bot keeps between tasks.",
+        },
+      ],
+    },
+    architecture: [
+      "Clawtrate's engine starts the copy of Codex or Claude Code installed on the machine you choose. Each agent uses its existing sign-in. The engine records tasks and messages in SQLite on that machine.",
+      "The desktop and iPhone apps follow the same task over a WebSocket. When your phone reconnects, it tells the engine which events it last saw so it can catch up on the work it missed.",
+    ],
+  },
   {
     slug: "tandemcode",
     title: "TandemCode",
@@ -329,7 +385,6 @@ export const projects: Project[] = [
     status: "Released",
     period: "Sep 2026",
     when: 2026.7,
-    featured: true,
     highlights: [
       "Answers cite the exact syllabus page or lecture slide they came from",
       "The model looks things up itself through a read-only MCP server",
