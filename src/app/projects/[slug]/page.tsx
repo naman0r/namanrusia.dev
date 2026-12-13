@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PixelPlaceholder } from "@/components/PixelPlaceholder";
 import { ProjectFocus } from "@/components/ProjectFocus";
+import { ProjectLinks } from "@/components/ProjectLinks";
 import { StatusTag } from "@/components/StatusTag";
 import { getProject, neighbors, projects } from "@/content/projects";
 
@@ -153,24 +154,9 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           <h1 className="font-display mt-4 text-[clamp(3rem,10vw,8rem)] text-bone">{p.title}</h1>
           <p className="mt-4 max-w-3xl text-2xl leading-snug text-bone md:text-3xl">{p.tagline}</p>
           {p.links.length > 0 && (
-            <ul className="mt-8 flex flex-wrap gap-3">
-              {p.links.map((l, i) => (
-                <li key={l.href}>
-                  <a
-                    href={l.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={
-                      i === 0
-                        ? "block bg-accent px-4 py-2 text-sm text-ink shadow-[3px_3px_0_0_var(--color-bone)] hover:-translate-y-px"
-                        : "block border-2 border-line px-4 py-1.5 text-sm text-bone hover:border-bone"
-                    }
-                  >
-                    {l.label} ↗
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-8">
+              <ProjectLinks links={p.links} />
+            </div>
           )}
         </header>
 
